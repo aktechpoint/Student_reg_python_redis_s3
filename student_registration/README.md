@@ -361,8 +361,8 @@ server {
 ## Support
 
 For issues and questions:
-- Email: info@abhisekit.com
-- Phone: +91 8800000000
+- Email: abhishek_ps2602mth02@iitp.ac.in
+- Phone: +91 7739441777
 - Live Chat: Available on website
 
 ## License
