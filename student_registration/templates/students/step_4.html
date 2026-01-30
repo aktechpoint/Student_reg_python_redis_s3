@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% load custom_filters %}
+
+{% block title %}Photo & Signature - Abhisekit Registration{% endblock %}
+
+{% block content %}
+<main class="min-h-screen py-12">
+    <div class="max-w-4xl mx-auto px-4">
+        <!-- Progress Bar -->
+        <div class="mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold">Step {{ step }} of {{ total_steps }}: {{ step_title }}</h2>
+                <span class="text-gray-500">{{ step }}/{{ total_steps }}</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-blue-600 h-2 rounded-full" style="width: {{ step|add:0|multiply:12.5 }}%"></div>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="mb-4 p-4 rounded-lg {% if message.tags %}{{ message.tags }}{% else %}bg-red-100 text-red-700{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Form -->
+        <form method="post" enctype="multipart/form-data" class="bg-white rounded-lg shadow-lg p-8 fade-in">
+            {% csrf_token %}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Photo Upload -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4 pb-2 border-b-2 border-blue-600">Upload Photo</h3>
+                    <div class="mb-4">
+                        <p class="text-sm text-gray-600 mb-4">
+                            <i class="fas fa-info-circle"></i> Requirements:
+                        </p>
+                        <ul class="text-sm text-gray-600 space-y-2 ml-4">
+                            <li>✓ Clear face visible</li>
+                            <li>✓ Light background (preferably white)</li>
+                            <li>✓ Size: 100x100px to 5000x5000px</li>
+                            <li>✓ Format: JPG, PNG, GIF, BMP</li>
+                            <li>✓ Max file size: 10MB</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="border-2 border-dashed border-blue-300 rounded-lg p-6 text-center hover:border-blue-500 transition">
+                        <div id="photo-preview" class="mb-4">
+                            {% if student.photo %}
+                                <img src="{{ student.photo.url }}" alt="Photo" class="max-h-48 mx-auto rounded">
+                            {% else %}
+                                <i class="fas fa-camera text-4xl text-gray-400"></i>
+                                <p class="text-gray-500 mt-2">No photo uploaded yet</p>
+                            {% endif %}
+                        </div>
+                        <label for="id_photo" class="block">
+                            <span class="text-blue-600 hover:text-blue-700 cursor-pointer font-medium">Click to upload or drag and drop</span>
+                            {{ form.photo }}
+                        </label>
+                    </div>
+                    {% if form.photo.errors %}
+                        <div class="text-red-500 text-sm mt-2">{{ form.photo.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Signature Upload -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4 pb-2 border-b-2 border-purple-600">Upload Signature</h3>
+                    <div class="mb-4">
+                        <p class="text-sm text-gray-600 mb-4">
+                            <i class="fas fa-info-circle"></i> Requirements:
+                        </p>
+                        <ul class="text-sm text-gray-600 space-y-2 ml-4">
+                            <li>✓ Clear and legible signature</li>
+                            <li>✓ Black/dark ink on white background</li>
+                            <li>✓ Size: 100x100px to 5000x5000px</li>
+                            <li>✓ Format: JPG, PNG, GIF, BMP</li>
+                            <li>✓ Max file size: 10MB</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="border-2 border-dashed border-purple-300 rounded-lg p-6 text-center hover:border-purple-500 transition">
+                        <div id="signature-preview" class="mb-4">
+                            {% if student.signature %}
+                                <img src="{{ student.signature.url }}" alt="Signature" class="max-h-48 mx-auto rounded">
+                            {% else %}
+                                <i class="fas fa-pen-fancy text-4xl text-gray-400"></i>
+                                <p class="text-gray-500 mt-2">No signature uploaded yet</p>
+                            {% endif %}
+                        </div>
+                        <label for="id_signature" class="block">
+                            <span class="text-purple-600 hover:text-purple-700 cursor-pointer font-medium">Click to upload or drag and drop</span>
+                            {{ form.signature }}
+                        </label>
+                    </div>
+                    {% if form.signature.errors %}
+                        <div class="text-red-500 text-sm mt-2">{{ form.signature.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Upload Progress -->
+            <div id="upload-progress" class="mt-8 hidden">
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div id="progress-bar" class="bg-blue-600 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <p class="text-center text-gray-600 mt-2"><span id="progress-text">0</span>%</p>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex justify-between mt-8">
+                <a href="{% url 'registration_step_3' student.registration_id %}" class="px-6 py-3 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition">
+                    <i class="fas fa-arrow-left mr-2"></i>Back
+                </a>
+                <button type="submit" class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition" id="submit-btn">
+                    Next Step <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<style>
+    #id_photo, #id_signature {
+        display: none;
+    }
+</style>
+
+<script>
+    // Photo preview
+    document.getElementById('id_photo').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('photo-preview').innerHTML = `<img src="${e.target.result}" class="max-h-48 mx-auto rounded">`;
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // Signature preview
+    document.getElementById('id_signature').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('signature-preview').innerHTML = `<img src="${e.target.result}" class="max-h-48 mx-auto rounded">`;
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // Drag and drop for photo
+    const photoPreview = document.getElementById('photo-preview').parentElement.parentElement;
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        photoPreview.addEventListener(eventName, preventDefaults, false);
+    });
+
+    function preventDefaults(e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+
+    photoPreview.addEventListener('drop', function(e) {
+        const dt = e.dataTransfer;
+        const files = dt.files;
+        document.getElementById('id_photo').files = files;
+        const event = new Event('change', { bubbles: true });
+        document.getElementById('id_photo').dispatchEvent(event);
+    }, false);
+</script>
+{% endblock %}

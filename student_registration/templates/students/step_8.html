@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+{% load custom_filters %}
+
+{% block title %}Registration Complete - Abhisekit{% endblock %}
+
+{% block content %}
+<main class="min-h-screen py-12">
+    <div class="max-w-4xl mx-auto px-4">
+        <!-- Success Card -->
+        <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg shadow-2xl p-12 text-white text-center fade-in">
+            <div class="mb-6">
+                <div class="inline-flex items-center justify-center w-20 h-20 bg-white bg-opacity-20 rounded-full mb-4">
+                    <i class="fas fa-check text-4xl"></i>
+                </div>
+            </div>
+
+            <h1 class="text-4xl font-bold mb-4">Registration Complete!</h1>
+            <p class="text-xl text-green-100 mb-8">
+                Congratulations! Your registration has been successfully submitted.
+            </p>
+
+            <!-- Registration ID -->
+            <div class="bg-white bg-opacity-10 rounded-lg p-6 mb-8 backdrop-blur">
+                <p class="text-green-100 text-sm mb-2">Your Registration ID</p>
+                <p class="text-3xl font-mono font-bold">{{ student.registration_id }}</p>
+                <p class="text-green-100 text-sm mt-2">Please save this for your records</p>
+            </div>
+
+            <!-- Confirmation Email Sent -->
+            <div class="mb-8">
+                <p class="text-green-100">
+                    <i class="fas fa-envelope mr-2"></i>A confirmation email has been sent to <strong>{{ student.email }}</strong>
+                </p>
+            </div>
+
+            <!-- Status Badge -->
+            <div class="inline-flex items-center space-x-2 bg-white bg-opacity-10 rounded-full px-4 py-2 mb-8">
+                <span class="w-3 h-3 bg-green-300 rounded-full animate-pulse"></span>
+                <span>Status: {{ student.get_status_display }}</span>
+            </div>
+        </div>
+
+        <!-- Details Card -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Registration Details -->
+            <div class="bg-white rounded-lg shadow-lg p-6 fade-in" style="animation-delay: 0.1s;">
+                <h3 class="text-xl font-bold mb-4 pb-4 border-b-2 border-blue-600">Registration Details</h3>
+                
+                <div class="space-y-3 text-sm">
+                    <div>
+                        <p class="text-gray-600">Registration ID</p>
+                        <p class="font-bold font-mono">{{ student.registration_id }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600">Name</p>
+                        <p class="font-bold">{{ student.first_name }} {{ student.last_name }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600">Email</p>
+                        <p class="font-bold">{{ student.email }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600">Phone</p>
+                        <p class="font-bold">{{ student.phone }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600">Submitted On</p>
+                        <p class="font-bold">{{ student.submitted_at|date:"d M, Y h:i A" }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600">Amount Paid</p>
+                        <p class="font-bold">₹{{ student.amount_paid }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- What's Next -->
+            <div class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg shadow-lg p-6 fade-in" style="animation-delay: 0.2s;">
+                <h3 class="text-xl font-bold mb-4 pb-4 border-b-2 border-purple-600">What's Next?</h3>
+                
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center flex-shrink-0 text-xs font-bold">1</div>
+                        <div>
+                            <p class="font-bold text-gray-700">Verification</p>
+                            <p class="text-sm text-gray-600">Your documents will be verified within 2-3 business days</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-3">
+                        <div class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center flex-shrink-0 text-xs font-bold">2</div>
+                        <div>
+                            <p class="font-bold text-gray-700">Confirmation</p>
+                            <p class="text-sm text-gray-600">You'll receive a confirmation email once your registration is approved</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-3">
+                        <div class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center flex-shrink-0 text-xs font-bold">3</div>
+                        <div>
+                            <p class="font-bold text-gray-700">Admission</p>
+                            <p class="text-sm text-gray-600">Proceed with the admission process as per the enrollment guidelines</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Important Notes -->
+        <div class="mt-8 bg-yellow-50 border-l-4 border-yellow-400 rounded-lg p-6 fade-in" style="animation-delay: 0.3s;">
+            <h3 class="text-lg font-bold text-yellow-800 mb-4">
+                <i class="fas fa-lightbulb mr-2"></i>Important Notes
+            </h3>
+            
+            <ul class="space-y-2 text-sm text-yellow-700">
+                <li><i class="fas fa-arrow-right mr-2"></i>Keep your Registration ID safe for future reference</li>
+                <li><i class="fas fa-arrow-right mr-2"></i>Check your email regularly for updates and further instructions</li>
+                <li><i class="fas fa-arrow-right mr-2"></i>Do not share your login credentials with anyone</li>
+                <li><i class="fas fa-arrow-right mr-2"></i>In case of any issues, contact our support team</li>
+            </ul>
+        </div>
+
+        <!-- Contact & Support -->
+        <div class="mt-8 bg-gray-50 rounded-lg p-6 fade-in" style="animation-delay: 0.4s;">
+            <h3 class="text-lg font-bold text-gray-800 mb-4">Need Help?</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="text-center">
+                    <i class="fas fa-envelope text-2xl text-blue-600 mb-2"></i>
+                    <p class="text-sm text-gray-600"><strong>Email</strong></p>
+                    <a href="mailto:info@abhisekit.com" class="text-blue-600 hover:underline">info@abhisekit.com</a>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-phone text-2xl text-green-600 mb-2"></i>
+                    <p class="text-sm text-gray-600"><strong>Phone</strong></p>
+                    <a href="tel:+918800000000" class="text-green-600 hover:underline">+91 8800000000</a>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-headset text-2xl text-purple-600 mb-2"></i>
+                    <p class="text-sm text-gray-600"><strong>Support</strong></p>
+                    <a href="#" class="text-purple-600 hover:underline">Live Chat</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-12 flex justify-center space-x-4">
+            <a href="{% url 'index' %}" class="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-bold">
+                <i class="fas fa-home mr-2"></i>Back to Home
+            </a>
+            <button onclick="window.print()" class="px-8 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition font-bold">
+                <i class="fas fa-print mr-2"></i>Print Receipt
+            </button>
+        </div>
+    </div>
+</main>
+{% endblock %}

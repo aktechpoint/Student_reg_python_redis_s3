@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+{% load custom_filters %}
+
+{% block title %}Education Details - Abhisekit Registration{% endblock %}
+
+{% block content %}
+<main class="min-h-screen py-12">
+    <div class="max-w-6xl mx-auto px-4">
+        <!-- Progress Bar -->
+        <div class="mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold">Step {{ step }} of {{ total_steps }}: {{ step_title }}</h2>
+                <span class="text-gray-500">{{ step }}/{{ total_steps }}</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-blue-600 h-2 rounded-full" style="width: {{ step|add:0|multiply:12.5 }}%"></div>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="mb-4 p-4 rounded-lg {% if message.tags %}{{ message.tags }}{% else %}bg-blue-100 text-blue-700{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Form -->
+        <form method="post" enctype="multipart/form-data" class="bg-white rounded-lg shadow-lg p-8 fade-in">
+            {% csrf_token %}
+
+            <!-- 10th Class Section -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold mb-6 pb-4 border-b-2 border-blue-600">10th Standard Details</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Board</label>
+                        {{ form.class_10_board }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Year of Passing</label>
+                        {{ form.class_10_year }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Percentage</label>
+                        {{ form.class_10_percentage }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Certificate</label>
+                        {{ form.class_10_certificate }}
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Marksheet</label>
+                        {{ form.class_10_marksheet }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- 12th Class Section -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold mb-6 pb-4 border-b-2 border-blue-600">12th Standard Details</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Board</label>
+                        {{ form.class_12_board }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Year of Passing</label>
+                        {{ form.class_12_year }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Percentage</label>
+                        {{ form.class_12_percentage }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Certificate</label>
+                        {{ form.class_12_certificate }}
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Marksheet</label>
+                        {{ form.class_12_marksheet }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Graduation Section -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold mb-6 pb-4 border-b-2 border-purple-600">Graduation Details</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">University/Institution</label>
+                        {{ form.graduation_university }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Degree</label>
+                        {{ form.graduation_degree }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Field of Study</label>
+                        {{ form.graduation_field }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Year of Passing</label>
+                        {{ form.graduation_year }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">CGPA/Percentage</label>
+                        {{ form.graduation_cgpa }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Certificate</label>
+                        {{ form.graduation_certificate }}
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Marksheet</label>
+                        {{ form.graduation_marksheet }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post-Graduation Section -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold mb-6 pb-4 border-b-2 border-green-600">Post-Graduation Details (If Applicable)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">University/Institution</label>
+                        {{ form.post_graduation_university }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Degree</label>
+                        {{ form.post_graduation_degree }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Field of Study</label>
+                        {{ form.post_graduation_field }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Year of Passing</label>
+                        {{ form.post_graduation_year }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">CGPA/Percentage</label>
+                        {{ form.post_graduation_cgpa }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Certificate</label>
+                        {{ form.post_graduation_certificate }}
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Marksheet</label>
+                        {{ form.post_graduation_marksheet }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex justify-between mt-8">
+                <a href="{% url 'registration_step_1' %}" class="px-6 py-3 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition">
+                    <i class="fas fa-arrow-left mr-2"></i>Back
+                </a>
+                <button type="submit" class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                    Next Step <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+{% endblock %}

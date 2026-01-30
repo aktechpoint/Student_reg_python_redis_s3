@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        .header p {
+            margin: 5px 0 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px 30px;
+        }
+        .greeting {
+            font-size: 16px;
+            color: #d97706;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .message {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+        .reminder-box {
+            background-color: #fef3c7;
+            border: 2px solid #f59e0b;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .reminder-box h3 {
+            margin-top: 0;
+            color: #d97706;
+            font-size: 16px;
+        }
+        .progress-box {
+            background-color: #f3f4f6;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .progress-item {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .progress-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .progress-status {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+        .status-completed {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        .status-pending {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+        .benefits {
+            background-color: #e0e7ff;
+            border-left: 4px solid #6366f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .benefits h4 {
+            margin: 0 0 10px 0;
+            color: #4f46e5;
+        }
+        .benefits ul {
+            margin: 0;
+            padding-left: 20px;
+            color: #555;
+        }
+        .benefits li {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .footer {
+            background-color: #f9fafb;
+            border-top: 1px solid #e5e7eb;
+            padding: 20px 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #6b7280;
+        }
+        .footer p {
+            margin: 5px 0;
+        }
+        .social-links {
+            margin-top: 10px;
+        }
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            color: #d97706;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>{{ institute_name }}</h1>
+            <p>Complete Your Registration Now!</p>
+        </div>
+        
+        <!-- Content -->
+        <div class="content">
+            <div class="greeting">
+                Hi {{ first_name }},
+            </div>
+            
+            <div class="reminder-box">
+                <h3>⏰ Action Required: Complete Your Registration</h3>
+                <p style="margin: 0; font-size: 14px;">
+                    You started your registration process but haven't completed all steps yet. Your registration ID is <strong>{{ registration_id }}</strong>.
+                </p>
+            </div>
+            
+            <div class="message">
+                Don't worry! You can complete your registration anytime. We've saved your progress, so you can pick up right where you left off.
+            </div>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <a href="https://abhisekit.com/register?id={{ registration_id }}" class="cta-button">
+                    Continue Registration →
+                </a>
+            </div>
+            
+            <div class="progress-box">
+                <h3 style="margin-top: 0; color: #1f2937;">📊 Your Progress</h3>
+                <div class="progress-item">
+                    <span class="progress-status status-completed">✓ COMPLETED</span>
+                    <strong>Basic Details</strong> - Email, Phone, Personal Information
+                </div>
+                <div class="progress-item">
+                    <span class="progress-status status-pending">⏳ PENDING</span>
+                    <strong>Remaining Steps</strong> - Complete education, address, documents, and payment
+                </div>
+            </div>
+            
+            <div class="benefits">
+                <h4>✨ Why Complete Your Registration?</h4>
+                <ul>
+                    <li>Unlock full access to your personal dashboard</li>
+                    <li>Get your official registration certificate</li>
+                    <li>Secure online document storage</li>
+                    <li>Instant verification and confirmation</li>
+                    <li>Priority support and assistance</li>
+                </ul>
+            </div>
+            
+            <div class="message" style="color: #666; font-size: 14px;">
+                <strong>📝 Quick Tip:</strong> The remaining steps typically take 10-15 minutes to complete. Have your documents ready for faster processing.
+            </div>
+            
+            <div class="message" style="color: #666; font-size: 14px;">
+                If you need any help or have questions, our support team is ready to assist. Don't hesitate to reach out!
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>{{ institute_name }}</strong></p>
+            <p>📧 support@abhisekit.com | 📱 +91-XXXXXXXXXX</p>
+            <p>© 2024 {{ institute_name }}. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#">Website</a> | 
+                <a href="#">Facebook</a> | 
+                <a href="#">Twitter</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
